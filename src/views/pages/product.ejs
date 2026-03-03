@@ -1,0 +1,13 @@
+<div class="product">
+  <h1><%= product.name %></h1>
+  <p class="price big">$<%= product.price %></p>
+
+  <div class="actions">
+    <form method="POST" action="/cart/add">
+      <input type="hidden" name="productId" value="<%= product.id %>" />
+      <button class="btn" type="submit">Добавить в корзину</button>
+    </form>
+
+    <a class="btn btn-secondary" href="/products">Назад в каталог</a>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+
+<h1>Каталог</h1>
+
+<% if (!products || products.length === 0) { %>
+  <div class="empty">
+    <p>Товаров пока нет.</p>
+  </div>
+<% } else { %>
+  <div class="grid">
+    <% products.forEach(product => { %>
+      <div class="card">
+        <h3><%= product.name %></h3>
+        <p class="price">$<%= product.price %></p>
+
+        <div class="card-actions">
+          <a class="link" href="/products/<%= product.id %>">Подробнее</a>
+
+          <form method="POST" action="/cart/add">
+            <input type="hidden" name="productId" value="<%= product.id %>" />
+            <button class="btn" type="submit">В корзину</button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+<% } %>

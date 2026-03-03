@@ -1,0 +1,25 @@
+<h1>Корзина</h1>
+
+<% if (!cart || !cart.items || cart.items.length === 0) { %>
+  <p>Корзина пустая</p>
+  <a href="/products">В каталог</a>
+<% } else { %>
+
+  <% cart.items.forEach(item => { %>
+    <div>
+      <h3><%= item.product.name %></h3>
+      <p>Цена: $<%= item.product.price %></p>
+      <p>Кол-во: <%= item.quantity %></p>
+      <p>Сумма: $<%= item.lineTotal %></p>
+
+      <form method="POST" action="/cart/remove">
+        <input type="hidden" name="productId" value="<%= item.productId %>" />
+        <button type="submit">Удалить</button>
+      </form>
+    </div>
+    <hr />
+  <% }) %>
+
+  <h2>Итого: $<%= cart.total %></h2>
+
+<% } %>
