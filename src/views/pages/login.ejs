@@ -1,0 +1,23 @@
+<h1>Login</h1>
+
+<% if (error) { %>
+    <p style="color:red;"><%= error %></p>
+<% } %>
+
+<form method="post" action="/login" style="display:flex; flex-direction:column; gap:12px; max-width:320px;">
+    <label>
+        Email
+        <input name="email" type="email" required />
+    </label>
+
+    <label>
+        Password
+        <input name="password" type="password" required />
+    </label>
+
+    <button type="submit">Sign in</button>
+</form>
+
+<p style="margin-top:12px; opacity:.7;">
+    demo: admin@test.com / 123456
+</p>

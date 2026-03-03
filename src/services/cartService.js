@@ -4,9 +4,12 @@ const cart = [];
 
 class cartService {
   addToCart(productId, qty = 1) {
-    const item = cart.find((x) => (x.productId = productId));
-    if (item) item.quantity += qty;
-    else cart.push({ productId, quantity: qty });
+    const item = cart.find((x) => (x.productId === productId));
+    if (item) {
+      item.quantity += qty;
+    } else {
+      cart.push({productId, quantity: qty});
+    }
   }
 
   removeFromCart(productId) {
@@ -30,7 +33,7 @@ class cartService {
 
     const total = items.reduce((sum, it) => sum + it.lineTotal, 0);
 
-    return { items, total };
+    return {items, total};
   }
 }
 

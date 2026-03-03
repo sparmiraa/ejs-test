@@ -4,12 +4,28 @@
     <%- include("partials/head", {pageTitle}) %>
 </head>
 <body>
-    <%- include("partials/header") %>
+<%- include("partials/header") %>
 
-    <main class="continer">
-        <%- body %>
-    </main>
+<main class="continer">
 
-    <%- include("partials/footer") %>
+    <div>Provit ti: <%= lox %></div>
+
+    <% if (user) { %>
+        <div>
+            <span>Hi, <%= user.name %></span>
+            <form method="post" action="/logout" style="display:inline;">
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+    <% } else { %>
+        <div>
+            <a href="/login">Login</a>
+        </div>
+    <% } %>
+
+    <%- body %>
+</main>
+
+<%- include("partials/footer") %>
 </body>
 </html>

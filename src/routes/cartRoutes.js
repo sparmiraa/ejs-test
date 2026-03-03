@@ -4,7 +4,14 @@ import cartService from "../services/cartService.js";
 
 const router = Router();
 
-router.get("/cart", (req, res) => {
+
+export function requireAuth(req, res, next) {
+  if (!req.session.user) return res.redirect("/login");
+  next();
+}
+
+
+router.get("/cart", requireAuth, (req, res) => {
   renderPage(res, "pages/cart", {
     pageTitle: "Cart",
     cart: cartService.getCartView(),

@@ -6,7 +6,7 @@ class productService {
   }
 
   findProductById(id) {
-    return products.find((p) => (p.id = id)) ?? null;
+    return products.find((p) => (p.id === id)) ?? null;
   }
 }
 
